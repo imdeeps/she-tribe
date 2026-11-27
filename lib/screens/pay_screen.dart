@@ -147,6 +147,20 @@ class _PayScreenState extends State<PayScreen> {
                     const SizedBox(height: 4),
                     Text(formatInr(pay.amountInr),
                         style: Brand.display(44, weight: FontWeight.w700, color: Brand.accent)),
+                    if (pay.status == 'awaiting' || pay.status == 'submitted') ...[
+                      const SizedBox(height: 12),
+                      Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: Brand.blush,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Text(
+                          'Note: Tickets once issued are non refundable and will not be carried forward for future events.',
+                          style: Brand.body(14, weight: FontWeight.w600, height: 1.45),
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 20),
                     ..._body(app, pay, settings),
                   ],
