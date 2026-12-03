@@ -155,9 +155,20 @@ class _PayScreenState extends State<PayScreen> {
                           color: Brand.blush,
                           borderRadius: BorderRadius.circular(14),
                         ),
-                        child: Text(
-                          'Note: Tickets once issued are non refundable and will not be carried forward for future events.',
-                          style: Brand.body(14, weight: FontWeight.w600, height: 1.45),
+                        child: Text.rich(
+                          TextSpan(
+                            style: Brand.body(14, weight: FontWeight.w600, height: 1.45),
+                            children: [
+                              TextSpan(
+                                text: 'Note: ',
+                                style: Brand.body(14, weight: FontWeight.w800, height: 1.45),
+                              ),
+                              const TextSpan(
+                                text: 'Tickets once issued are non refundable and will not be carried forward for future events.\n',
+                              ),
+                              const TextSpan(text: 'Don’t forget to enter your mobile number.'),
+                            ],
+                          ),
                         ),
                       ),
                     ],
