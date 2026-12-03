@@ -526,7 +526,7 @@ class DemoBackend implements Backend {
         Plan(
           code: 'cafe',
           name: 'Caf\u00E9 meet-up',
-          tagline: '1st monthly event \u00B7 Wednesdays',
+          tagline: '1st monthly event \u00B7 Wednesday',
           priceInr: 499,
           interval: 'month',
         ),
