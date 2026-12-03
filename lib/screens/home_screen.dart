@@ -112,7 +112,7 @@ class _NextEventCard extends StatelessWidget {
               padding: const EdgeInsets.only(top: 4),
               child: Text(event.venue, style: Brand.body(16)),
             ),
-          DirectionsLink(venue: event.venue),
+          DirectionsLink(venue: event.venue, mapsUrl: event.mapsUrl),
           if (event.capacity != null && !event.hasEnded)
             Padding(
               padding: const EdgeInsets.only(top: 4),

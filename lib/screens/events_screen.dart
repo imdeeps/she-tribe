@@ -63,7 +63,7 @@ class _EventCard extends StatelessWidget {
             Text(formatDate(event.startsAt),
                 style: Brand.body(15, weight: FontWeight.w600, color: Brand.ink)),
             if (event.venue.isNotEmpty) Text(event.venue, style: Brand.body(15)),
-            DirectionsLink(venue: event.venue),
+            DirectionsLink(venue: event.venue, mapsUrl: event.mapsUrl),
             const SizedBox(height: 10),
             Text(
               lowest == null ? 'Tickets coming soon' : 'Tickets from ${formatInr(lowest)}',
@@ -165,7 +165,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             Tag(app.seatsLabel(event) ?? '${event.capacity} seats'),
         ],
       ),
-      DirectionsLink(venue: event.venue),
+      DirectionsLink(venue: event.venue, mapsUrl: event.mapsUrl),
       if (reg?.isPaid ?? false) ...[
         const SizedBox(height: 20),
         SoftCard(

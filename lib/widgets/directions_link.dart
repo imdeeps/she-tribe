@@ -11,9 +11,10 @@ Uri venueMapsUri(String venue) => Uri.https(
     );
 
 class DirectionsLink extends StatelessWidget {
-  const DirectionsLink({super.key, required this.venue});
+  const DirectionsLink({super.key, required this.venue, this.mapsUrl = ''});
 
   final String venue;
+  final String mapsUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +23,9 @@ class DirectionsLink extends StatelessWidget {
       padding: const EdgeInsets.only(top: 6),
       child: InkWell(
         borderRadius: BorderRadius.circular(8),
-        onTap: () => launchUrl(venueMapsUri(venue), mode: LaunchMode.externalApplication),
+        onTap: () => launchUrl(
+            mapsUrl.trim().isNotEmpty ? Uri.parse(mapsUrl.trim()) : venueMapsUri(venue),
+            mode: LaunchMode.externalApplication),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 4),
           child: Row(

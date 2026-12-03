@@ -137,6 +137,8 @@ class TribeEvent {
   final List<String> highlights;
   final DateTime? startsAt;
   final String venue;
+  /// Optional exact map link for "Get directions"; falls back to searching the venue.
+  final String mapsUrl;
   final int? capacity;
   final List<TicketTier> tiers;
 
@@ -152,6 +154,7 @@ class TribeEvent {
     this.highlights = const [],
     this.startsAt,
     this.venue = '',
+    this.mapsUrl = '',
     this.capacity,
     this.tiers = const [],
   });
@@ -173,6 +176,7 @@ class TribeEvent {
           ? null
           : DateTime.tryParse(m['starts_at'].toString())?.toLocal(),
       venue: (m['venue'] ?? '').toString(),
+      mapsUrl: (m['maps_url'] ?? '').toString(),
       capacity: (m['capacity'] as num?)?.toInt(),
       tiers: tiers,
     );

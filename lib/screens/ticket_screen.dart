@@ -67,6 +67,7 @@ class TicketScreen extends StatelessWidget {
                       eventTitle: event.title,
                       startsAt: event.startsAt,
                       venue: event.venue,
+                      mapsUrl: event.mapsUrl,
                       tierName: event.tiers
                           .where((t) => t.id == reg.tierId)
                           .map((t) => t.name)

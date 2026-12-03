@@ -78,6 +78,7 @@ class _PublicTicketScreenState extends State<PublicTicketScreen> {
                         ? null
                         : DateTime.tryParse(t['starts_at'].toString())?.toLocal(),
                     venue: (t['venue'] ?? '').toString(),
+                    mapsUrl: (t['maps_url'] ?? '').toString(),
                     tierName: (t['tier_name'] ?? '').toString(),
                     attendeeName: (t['attendee_name'] ?? '').toString(),
                     code: (t['ticket_code'] ?? '').toString(),

@@ -12,6 +12,7 @@ class TicketCard extends StatelessWidget {
     required this.eventTitle,
     required this.startsAt,
     required this.venue,
+    this.mapsUrl = '',
     required this.tierName,
     required this.attendeeName,
     required this.code,
@@ -20,6 +21,7 @@ class TicketCard extends StatelessWidget {
   final String eventTitle;
   final DateTime? startsAt;
   final String venue;
+  final String mapsUrl;
   final String tierName;
   final String attendeeName;
   final String code;
@@ -71,7 +73,7 @@ class TicketCard extends StatelessWidget {
               children: [
                 field('Date and time', formatDate(startsAt)),
                 if (venue.isNotEmpty) field('Venue', venue),
-                if (venue.isNotEmpty) DirectionsLink(venue: venue),
+                if (venue.isNotEmpty) DirectionsLink(venue: venue, mapsUrl: mapsUrl),
                 if (attendeeName.isNotEmpty) field('Name', attendeeName),
                 if (tierName.isNotEmpty) field('Ticket', tierName),
               ],
