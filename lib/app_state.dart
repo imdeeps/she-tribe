@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import 'backend.dart';
 import 'models.dart';
+import 'config.dart';
 import 'pixel/pixel.dart';
 
 enum AppStage { loading, signedOut, needsProfile, ready }
@@ -245,8 +246,9 @@ class AppState extends ChangeNotifier {
   }
 
   /// Members land on the Membership page right after signing in (admins keep Home).
+  /// While Membership is archived everyone lands on Home.
   void _landOnMembership() {
-    tab = isAdmin ? 0 : 3;
+    tab = (isAdmin || !Config.showMembership) ? 0 : 3;
   }
 
   void _trackCheckout(PaymentRequest p) => Pixel.track('InitiateCheckout',

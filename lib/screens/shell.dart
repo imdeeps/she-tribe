@@ -54,28 +54,40 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     }
   }
 
-  static const _baseItems = <(IconData, IconData, String)>[
-    (Icons.home_outlined, Icons.home, 'Home'),
-    (Icons.event_outlined, Icons.event, 'Events'),
-    (Icons.groups_outlined, Icons.groups, 'Community'),
-    (Icons.workspace_premium_outlined, Icons.workspace_premium, 'Membership'),
-    (Icons.person_outline, Icons.person, 'Me'),
+  // (outline icon, filled icon, label, logical tab number). The logical number is what
+  // AppState.tab stores, so archived sections can be hidden without renumbering the rest.
+  static const _allItems = <(IconData, IconData, String, int)>[
+    (Icons.home_outlined, Icons.home, 'Home', 0),
+    (Icons.event_outlined, Icons.event, 'Events', 1),
+    (Icons.groups_outlined, Icons.groups, 'Community', 2),
+    (Icons.workspace_premium_outlined, Icons.workspace_premium, 'Membership', 3),
+    (Icons.person_outline, Icons.person, 'Me', 4),
   ];
   static const _adminItem =
-      (Icons.verified_outlined, Icons.verified, 'Payments');
+      (Icons.verified_outlined, Icons.verified, 'Payments', 5);
 
   @override
   Widget build(BuildContext context) {
     final app = context.watch<AppState>();
-    final items = [..._baseItems, if (app.isAdmin) _adminItem];
-    final index = app.tab >= items.length ? 0 : app.tab;
+    final items = [
+      for (final it in _allItems)
+        if ((it.$4 != 2 || Config.showCommunity) && (it.$4 != 3 || Config.showMembership)) it,
+      if (app.isAdmin) _adminItem,
+    ];
+    // Where the current logical tab sits among the visible items (Home if it is hidden).
+    final found = items.indexWhere((it) => it.$4 == app.tab);
+    final index = found < 0 ? 0 : found;
+    void select(int i) => app.setTab(items[i].$4);
     final pages = <Widget>[
-      const HomeScreen(),
-      const EventsScreen(),
-      const CommunityScreen(),
-      const MembershipScreen(),
-      const MeScreen(),
-      if (app.isAdmin) const AdminScreen(),
+      for (final it in items)
+        switch (it.$4) {
+          0 => const HomeScreen(),
+          1 => const EventsScreen(),
+          2 => const CommunityScreen(),
+          3 => const MembershipScreen(),
+          4 => const MeScreen(),
+          _ => const AdminScreen(),
+        },
     ];
 
     final body = Column(
@@ -107,7 +119,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
           body: body,
           bottomNavigationBar: NavigationBar(
             selectedIndex: index,
-            onDestinationSelected: app.setTab,
+            onDestinationSelected: select,
             // With the extra admin tab there are six items, which are too many
             // to label on a phone, so only the selected one shows its label.
             labelBehavior: items.length > 5
@@ -135,7 +147,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
                 backgroundColor: Brand.card,
                 extended: extended,
                 selectedIndex: index,
-                onDestinationSelected: app.setTab,
+                onDestinationSelected: select,
                 labelType:
                     extended ? NavigationRailLabelType.none : NavigationRailLabelType.all,
                 indicatorColor: Brand.blush,

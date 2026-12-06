@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../app_state.dart';
+import '../config.dart';
 import '../models.dart';
 import '../theme.dart';
 import '../widgets/directions_link.dart';
@@ -42,8 +43,9 @@ class HomeScreen extends StatelessWidget {
         ResponsiveWrap(
           minItemWidth: 280,
           children: [
-            _ActionTile(
-              icon: Icons.swap_horiz,
+            if (Config.showCommunity)
+              _ActionTile(
+                icon: Icons.swap_horiz,
               title: 'Ask & Offer wall',
               text: 'Say what you need and what you can offer.',
               onTap: () => app.setTab(2),
@@ -54,7 +56,7 @@ class HomeScreen extends StatelessWidget {
               text: 'Pick what you will do before the next meet-up.',
               onTap: () => app.setTab(4),
             ),
-            if (!app.isMember)
+            if (Config.showMembership && !app.isMember)
               _ActionTile(
                 icon: Icons.workspace_premium_outlined,
                 title: 'Monthly meet-ups',

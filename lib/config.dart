@@ -22,6 +22,10 @@ class Config {
   /// With no Supabase keys the app runs on sample data so you can click through it.
   static bool get isDemo => supabaseUrl.isEmpty || supabaseAnonKey.isEmpty;
 
+  /// Archived sections (Dec 2026): hidden from the app, code kept so they can be switched back on.
+  static const showCommunity = false;
+  static const showMembership = false;
+
   static bool get membershipPurchaseAllowed => kIsWeb || !storeBuild;
 
   /// Dummy sign-in code used in demo mode (and for test numbers on the server).
