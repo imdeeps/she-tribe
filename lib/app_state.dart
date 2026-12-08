@@ -17,10 +17,6 @@ class AppState extends ChangeNotifier {
   bool _loading = false;
 
   AppStage stage = AppStage.loading;
-
-  /// Name typed on the sign-in screen when she came from the pay link (?pay=1).
-  /// Used once to create her profile so she goes straight to payment.
-  String? quickJoinName;
   Profile? profile;
   List<TribeEvent> events = [];
   List<Registration> registrations = [];
@@ -106,17 +102,6 @@ class AppState extends ChangeNotifier {
       } else {
         Pixel.start();
         profile = await backend.myProfile();
-        // Pay link (?pay=1): a first-time visitor typed her name on the sign-in screen,
-        // so create her profile with it and skip the full profile form.
-        final quick = quickJoinName?.trim() ?? '';
-        if ((profile == null || !profile!.isComplete) && quick.isNotEmpty) {
-          final id = backend.userId!;
-          final p = Profile(id: id, fullName: quick);
-          await backend.saveProfile(p);
-          Pixel.track('CompleteRegistration', onceKey: 'registered');
-          profile = p;
-        }
-        quickJoinName = null;
         if (profile == null || !profile!.isComplete) {
           stage = AppStage.needsProfile;
         } else {

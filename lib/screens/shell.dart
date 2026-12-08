@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 import '../app_state.dart';
 import '../config.dart';
 import '../theme.dart';
-import '../widgets/common.dart';
 import 'admin_screen.dart';
 import 'community_screen.dart';
 import 'events_screen.dart';
@@ -26,47 +25,18 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    // A link like https://app.shetribe.in/?pay=1 opens the Tribe Brew (\u20b9499) payment
-    // screen: her unfinished payment if she has one, otherwise a new one.
+    // A link like https://app.shetribe.in/?pay=1 (from a reminder email) opens the
+    // member's unfinished payment, so she can scan the QR or open her UPI app straight away.
     if (kIsWeb && !Config.isDemo && Uri.base.queryParameters['pay'] != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _openPayLink());
-    }
-  }
-
-  Future<void> _openPayLink() async {
-    if (!mounted) return;
-    final app = context.read<AppState>();
-    final nav = Navigator.of(context);
-    void open(String id) =>
-        nav.push(MaterialPageRoute<void>(builder: (_) => PayScreen(paymentId: id)));
-
-    final existing = app.openMembershipPayment('cafe');
-    if (existing != null) {
-      open(existing.id);
-      return;
-    }
-    final awaiting = app.payments.where((p) => p.status == 'awaiting').toList();
-    if (awaiting.isNotEmpty) {
-      awaiting.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-      open(awaiting.first.id);
-      return;
-    }
-    if (app.isMember && app.membership?.planCode == 'cafe') {
-      app.setTab(1);
-      snack(context, 'You already have Tribe Brew. Your seat is under Events.');
-      return;
-    }
-    if (!app.plans.any((p) => p.code == 'cafe')) {
-      app.setTab(1);
-      return;
-    }
-    try {
-      final pay = await app.requestMembershipPayment('cafe');
-      if (mounted) open(pay.id);
-    } catch (e) {
-      if (!mounted) return;
-      app.setTab(1);
-      snack(context, errorText(e));
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final open = context.read<AppState>().payments.where((p) => p.status == 'awaiting').toList();
+        if (open.isEmpty) return;
+        open.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => PayScreen(paymentId: open.first.id)),
+        );
+      });
     }
   }
 

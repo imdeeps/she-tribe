@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -17,7 +16,6 @@ class AuthScreen extends StatefulWidget {
 }
 
 class _AuthScreenState extends State<AuthScreen> {
-  final _name = TextEditingController();
   final _email = TextEditingController();
   final _code = TextEditingController();
   bool _codeSent = false;
@@ -26,7 +24,6 @@ class _AuthScreenState extends State<AuthScreen> {
 
   @override
   void dispose() {
-    _name.dispose();
     _email.dispose();
     _code.dispose();
     super.dispose();
@@ -46,19 +43,10 @@ class _AuthScreenState extends State<AuthScreen> {
     }
   }
 
-  /// Came from the pay link (https://app.shetribe.in/?pay=1): ask for her name here too,
-  /// so a first-time visitor goes straight to the payment screen after the code.
-  bool get _payLink => kIsWeb && !Config.isDemo && Uri.base.queryParameters['pay'] != null;
-
   String get _addr => _email.text.trim().toLowerCase();
   bool get _validEmail => RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(_addr);
 
   Future<void> _sendCode() async {
-    final name = _name.text.trim();
-    if (_payLink && name.isNotEmpty && !RegExp(r'^[\p{L}\p{M} ]+$', unicode: true).hasMatch(name)) {
-      setState(() => _error = 'Your name can only have letters and spaces.');
-      return;
-    }
     if (!_validEmail) {
       setState(() => _error = 'Please enter a valid email address.');
       return;
@@ -75,9 +63,7 @@ class _AuthScreenState extends State<AuthScreen> {
       setState(() => _error = 'Enter the code from your email.');
       return;
     }
-    final app = context.read<AppState>();
-    if (_payLink) app.quickJoinName = _name.text.trim();
-    await _run(() => app.verifyCode(_addr, code));
+    await _run(() => context.read<AppState>().verifyCode(_addr, code));
   }
 
   @override
@@ -95,32 +81,17 @@ class _AuthScreenState extends State<AuthScreen> {
                   Image.asset('assets/logo.png', height: 170),
                   const SizedBox(height: 16),
                   Text(
-                    _payLink ? 'Join Tribe Brew' : 'Welcome to the tribe',
+                    'Welcome to the tribe',
                     textAlign: TextAlign.center,
                     style: Brand.display(32, weight: FontWeight.w700),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    _payLink
-                        ? 'Enter your name and email. We\u2019ll email you a code, then take you straight to the \u20b9499 payment.'
-                        : 'For women who dream, build and grow. You do not need a business to belong.',
+                    'For women who dream, build and grow. You do not need a business to belong.',
                     textAlign: TextAlign.center,
                     style: Brand.body(16, height: 1.5),
                   ),
                   const SizedBox(height: 28),
-                  if (_payLink) ...[
-                    TextField(
-                      controller: _name,
-                      enabled: !_codeSent && !_busy,
-                      textCapitalization: TextCapitalization.words,
-                      autofillHints: const [AutofillHints.name],
-                      decoration: fieldDecoration(
-                        'Your name',
-                        helper: _codeSent ? null : 'Already a member? You can leave this blank.',
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                  ],
                   TextField(
                     controller: _email,
                     enabled: !_codeSent && !_busy,
@@ -164,9 +135,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     onPressed: _busy ? null : (_codeSent ? _verify : _sendCode),
                     child: Text(_busy
                         ? 'Please wait...'
-                        : (_codeSent
-                            ? (_payLink ? 'Verify and go to payment' : 'Verify and continue')
-                            : 'Send me a code')),
+                        : (_codeSent ? 'Verify and continue' : 'Send me a code')),
                   ),
                   if (_codeSent)
                     Row(
