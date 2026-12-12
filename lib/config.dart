@@ -2,7 +2,17 @@ import 'package:flutter/foundation.dart';
 
 /// Build-time settings, passed with --dart-define (see README).
 class Config {
-  static const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+  static const _supabaseDirectUrl = String.fromEnvironment('SUPABASE_URL');
+
+  /// Several Indian ISPs (Jio, Airtel, ACT) block *.supabase.co, so the app
+  /// talks to Supabase through a rewrite on the Vercel site (see vercel.json in
+  /// the shetribe repo). Pass --dart-define=SUPABASE_PROXY_URL= (empty) to go direct.
+  static const _supabaseProxyUrl = String.fromEnvironment('SUPABASE_PROXY_URL',
+      defaultValue: 'https://shetribe.vercel.app/sb');
+
+  static String get supabaseUrl => _supabaseDirectUrl.isEmpty
+      ? ''
+      : (_supabaseProxyUrl.isEmpty ? _supabaseDirectUrl : _supabaseProxyUrl);
   static const supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
 
   /// Public website, used for the privacy policy link.
