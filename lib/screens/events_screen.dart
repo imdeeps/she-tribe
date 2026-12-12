@@ -191,8 +191,31 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
           ),
         ),
       ],
+      const SizedBox(height: 24),
+      Text('Tickets', style: Brand.display(24)),
+      if (reg != null && app.lastPaymentRejected(reg.id) && app.openPaymentForRegistration(reg.id) == null)
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(
+            'Your last payment could not be confirmed. You can try again, or message us with your transaction ID.',
+            style: Brand.body(14, color: const Color(0xFFB3123F), weight: FontWeight.w600, height: 1.4),
+          ),
+        ),
+      const SizedBox(height: 12),
+      if (event.tiers.isEmpty)
+        Text('Tickets coming soon.', style: Brand.body(16))
+      else
+        ResponsiveWrap(
+          minItemWidth: 250,
+          children: [
+            // Early Bird is retired and replaced by Tribe Brew.
+            if (app.plans.any((p) => p.code == 'cafe')) _brewCard(app, event, reg),
+            for (final t in event.tiers)
+              if (t.name != 'Early Bird' && t.name != 'Tribe Brew') _tierCard(app, event, t, reg),
+          ],
+        ),
       if (event.description.isNotEmpty) ...[
-        const SizedBox(height: 20),
+        const SizedBox(height: 28),
         Text(event.description, style: Brand.body(17, height: 1.6)),
       ],
       if (event.highlights.isNotEmpty) ...[
@@ -214,29 +237,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             ),
           ),
       ],
-      const SizedBox(height: 28),
-      Text('Tickets', style: Brand.display(24)),
-      if (reg != null && app.lastPaymentRejected(reg.id) && app.openPaymentForRegistration(reg.id) == null)
-        Padding(
-          padding: const EdgeInsets.only(top: 8),
-          child: Text(
-            'Your last payment could not be confirmed. You can try again, or message us with your transaction ID.',
-            style: Brand.body(14, color: const Color(0xFFB3123F), weight: FontWeight.w600, height: 1.4),
-          ),
-        ),
-      const SizedBox(height: 12),
-      if (event.tiers.isEmpty)
-        Text('Tickets coming soon.', style: Brand.body(16))
-      else
-        ResponsiveWrap(
-          minItemWidth: 250,
-          children: [
-            // Early Bird is retired and replaced by Tribe Brew.
-            _brewCard(app, event, reg),
-            for (final t in event.tiers)
-              if (t.name != 'Early Bird' && t.name != 'Tribe Brew') _tierCard(app, event, t, reg),
-          ],
-        ),
     ];
   }
 
