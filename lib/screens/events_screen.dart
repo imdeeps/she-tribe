@@ -66,7 +66,7 @@ class _EventCard extends StatelessWidget {
             DirectionsLink(venue: event.venue, mapsUrl: event.mapsUrl),
             const SizedBox(height: 10),
             Text(
-              lowest == null ? 'Tickets coming soon' : 'Tickets from ${formatInr(lowest)}',
+              lowest == null ? 'Tickets coming soon' : 'Tickets ${formatInr(lowest)}',
               style: Brand.body(15, weight: FontWeight.w700, color: Brand.accent),
             ),
           ],

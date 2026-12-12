@@ -334,7 +334,7 @@ String _clock(DateTime d) {
 /// Events run for two hours, so show the full window (e.g. 4:00 PM - 6:00 PM).
 String formatDate(DateTime? d) {
   if (d == null) return 'Date to be announced';
-  final end = d.add(const Duration(hours: 2));
+  final end = d.add(const Duration(hours: 3));
   return '${_days[d.weekday - 1]}, ${d.day} ${_months[d.month - 1]} ${d.year} \u00B7 ${_clock(d)} - ${_clock(end)}';
 }
 
