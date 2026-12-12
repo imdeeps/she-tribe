@@ -198,8 +198,21 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
       if (event.highlights.isNotEmpty) ...[
         const SizedBox(height: 24),
         Text('What to expect', style: Brand.display(24)),
-        const SizedBox(height: 8),
-        Text(event.highlights.join(' '), style: Brand.body(17, height: 1.6)),
+        const SizedBox(height: 12),
+        for (var i = 0; i < event.highlights.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: 32,
+                  child: Text('${i + 1}.', style: Brand.body(17, weight: FontWeight.w700, height: 1.5)),
+                ),
+                Expanded(child: Text(event.highlights[i], style: Brand.body(17, height: 1.5))),
+              ],
+            ),
+          ),
       ],
       const SizedBox(height: 28),
       Text('Tickets', style: Brand.display(24)),
